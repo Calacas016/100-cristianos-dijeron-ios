@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <title>100 CRISTIANOS DIJERON</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="app">
+
+    <header>
+      <div class="brand">
+        <span class="brand-mark">100</span>
+        <div>
+          <div class="eyebrow">EL JUEGO DE LA FAMILIA</div>
+          <h1>CRISTIANOS <em>DIJERON</em></h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="editBtn" class="ghost">✎ Preguntas</button>
+        <button id="fullBtn" class="ghost">⛶ Pantalla completa</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="scorebar">
+
+        <div class="team team-a">
+          <input id="nameA" value="EQUIPO 1" maxlength="22">
+          <strong id="scoreA">0</strong>
+          <small>PUNTOS</small>
+        </div>
+
+        <div class="round">
+          <span>RONDA</span>
+          <b id="roundNo">1</b>
+          <span id="multiplier">×1</span>
+        </div>
+
+        <div class="team team-b">
+          <input id="nameB" value="EQUIPO 2" maxlength="22">
+          <strong id="scoreB">0</strong>
+          <small>PUNTOS</small>
+        </div>
+
+      </section>
+
+      <section class="question-panel">
+        <div class="question-label">PREGUNTA DEL JUEGO</div>
+
+        <h2 id="question">
+          Menciona algo que encontrarías en el arca de Noé
+        </h2>
+
+        <div class="board" id="board"></div>
+
+        <div class="strikes" id="strikes">
+          <span>✕</span>
+          <span>✕</span>
+          <span>✕</span>
+        </div>
+      </section>
+
+      <section class="controls">
+
+        <div class="control-group">
+          <button id="wrongBtn" class="danger">✕ ERROR</button>
+          <button id="stealBtn" class="ghost">ROBO DE PUNTOS</button>
+        </div>
+
+        <div class="control-group">
+          <button id="nextBtn" class="primary">
+            SIGUIENTE RONDA →
+          </button>
+        </div>
+
+        <div class="control-group">
+          <button id="resetBtn" class="ghost">REINICIAR</button>
+        </div>
+
+      </section>
+    </main>
+
+    <footer>
+      <span>100 CRISTIANOS DIJERON</span>
+      <span>HECHO PARA JUGAR EN EQUIPO</span>
+    </footer>
+
+  </div>
+
+  <!-- Pantalla de error -->
+  <div id="overlay" class="overlay hidden">
+    <div id="overlayText">¡ERROR!</div>
+  </div>
+
+  <!-- Editor de preguntas -->
+  <div id="editor" class="modal hidden">
+    <div class="modal-card">
+
+      <div class="modal-head">
+        <h2>Editor de preguntas</h2>
+        <button id="closeEditor" class="ghost">✕</button>
+      </div>
+
+      <p>
+        Una pregunta por ronda. Escribe las respuestas en orden
+        de mayor a menor puntuación.
+      </p>
+
+      <label>
+        Pregunta
+        <input id="editQuestion">
+      </label>
+
+      <div id="answerFields"></div>
+
+      <div class="modal-actions">
+        <button id="addAnswer" class="ghost">+ Respuesta</button>
+        <button id="saveQuestion" class="primary">Guardar ronda</button>
+      </div>
+
+      <div class="modal-actions">
+        <button id="addRound" class="ghost">Nueva ronda</button>
+        <button id="exportBtn" class="ghost">Exportar preguntas</button>
+
+        <label class="file-label">
+          Importar preguntas
+          <input id="importFile" type="file" accept=".json,application/json">
+        </label>
+      </div>
+
+      <div id="roundList"></div>
+
+    </div>
+  </div>
+
+  <!-- Pantalla de victoria -->
+  <div id="winOverlay" class="overlay win hidden">
+    <div id="winText">¡TENEMOS UN GANADOR!</div>
+    <button id="closeWin" class="primary">CONTINUAR</button>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
