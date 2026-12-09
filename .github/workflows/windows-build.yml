@@ -1,0 +1,41 @@
+
+name: Build Windows App
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'windows/**'
+      - '.github/workflows/windows-build.yml'
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    defaults:
+      run:
+        working-directory: windows
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - name: Crear instalador EXE
+        run: npm run dist
+
+      - name: Guardar instalador
+        uses: actions/upload-artifact@v4
+        with:
+          name: 100-Cristianos-Dijeron-Windows
+          path: windows/dist/*.exe
+          if-no-files-found: error
