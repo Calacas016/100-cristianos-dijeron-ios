@@ -1,0 +1,24 @@
+
+name: CienCristianos
+
+options:
+  deploymentTarget:
+    iOS: "17.0"
+
+targets:
+  CienCristianos:
+    type: application
+    platform: iOS
+    sources:
+      - CienCristianosApp.swift
+      - ContentView.swift
+      - GameStore.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.calacas016.ciencristianos
+        PRODUCT_NAME: "100 Cristianos Dijeron"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
